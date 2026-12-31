@@ -504,13 +504,13 @@ func (collectionsLib) CompileOptions() []cel.EnvOption {
 			cel.MemberOverload(
 				"map_values",
 				[]*cel.Type{mapKV},
-				listK,
+				listV,
 				cel.UnaryBinding(catch(mapValues)),
 			),
 			cel.Overload(
 				"values_map",
 				[]*cel.Type{mapKV},
-				listK,
+				listV,
 				cel.UnaryBinding(catch(mapValues)),
 			),
 		),

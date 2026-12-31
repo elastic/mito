@@ -6,6 +6,8 @@ cmp stdout want.txt
 {
 	"good_instance": {"c": {"cc": 4, "cd": 5}, "a": ["aa", "ab"], "b": [2, 3]}.values(),
 	"good_function": values({2: "b", 1: "a"}),
+	"typed_instance": {"a": 1, "b": 2}.values().map(v, v + 1),
+	"typed_function": values({2: "b", 1: "a"}).map(v, v + "!"),
 }
 -- want.txt --
 {
@@ -26,5 +28,13 @@ cmp stdout want.txt
 			"cc": 4,
 			"cd": 5
 		}
+	],
+	"typed_function": [
+		"a!",
+		"b!"
+	],
+	"typed_instance": [
+		2,
+		3
 	]
 }
